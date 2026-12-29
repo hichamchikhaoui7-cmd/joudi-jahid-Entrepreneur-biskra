@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Djoudi djahid — FTTH</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0c1f14;
+      --card: #132c1d;
+      --card-2: #09170f;
+      --text: #ecfdf5;
+      --muted: #94a3b8;
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.16);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --danger: #ef4444;
+      --border: #255237;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 31, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.05rem; }
+    .pill-team {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill-cloud {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #fde047;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .stack { display: grid; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    button { cursor: pointer; font-weight: 700; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-green { background: var(--green); color: #fff; border: none; }
+    .btn-gold { background: var(--gold-soft); color: #fde047; border-color: rgba(234, 179, 8, 0.5); }
+    .btn-danger { background: transparent; color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-title { margin: 0 0 6px; font-size: 1rem; }
+    .summary-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      width: auto;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+    }
+    .chip.active { border-color: var(--green); background: var(--green-soft); color: #bbf7d0; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .col-card {
+      background: var(--card-2);
+      border: 1px solid var(--border
